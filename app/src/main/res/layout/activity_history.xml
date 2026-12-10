@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Saved Bills: ListView of Month + Final cost, with a friendly empty state. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    tools:context=".HistoryActivity">
+
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/toolbar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:title="@string/title_history" />
+
+    <TextView
+        android:id="@+id/tv_history_hint"
+        style="@style/Widget.Eco.Notice"
+        android:layout_marginStart="16dp"
+        android:layout_marginTop="4dp"
+        android:layout_marginEnd="16dp"
+        android:layout_marginBottom="12dp"
+        android:text="@string/history_hint"
+        app:drawableStartCompat="@drawable/ic_info" />
+
+    <ListView
+        android:id="@+id/list_bills"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:clipToPadding="false"
+        android:divider="@android:color/transparent"
+        android:dividerHeight="10dp"
+        android:listSelector="@android:color/transparent"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
+        android:paddingBottom="24dp"
+        android:scrollbarStyle="outsideOverlay"
+        tools:listitem="@layout/item_bill" />
+
+    <!-- Empty state (ListView.setEmptyView) -->
+    <LinearLayout
+        android:id="@+id/empty"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:padding="32dp"
+        android:visibility="gone">
+
+        <ImageView
+            android:layout_width="84dp"
+            android:layout_height="84dp"
+            android:background="@drawable/bg_leaf_badge"
+            android:importantForAccessibility="no"
+            android:padding="20dp"
+            android:src="@drawable/ic_eco"
+            app:tint="@color/eco_primary" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="18dp"
+            android:text="@string/history_empty_title"
+            android:textAppearance="@style/TextAppearance.Eco.CardTitle"
+            android:textSize="18sp" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:gravity="center"
+            android:lineSpacingExtra="2dp"
+            android:text="@string/history_empty_text"
+            android:textAppearance="@style/TextAppearance.Eco.Body"
+            android:textColor="@color/eco_muted" />
+
+        <Button
+            android:id="@+id/btn_go_calculator"
+            style="@style/Widget.Eco.Button.Tonal"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:paddingStart="24dp"
+            android:paddingEnd="24dp"
+            android:text="@string/history_go_to_calculator"
+            app:icon="@drawable/ic_bolt" />
+    </LinearLayout>
+</LinearLayout>

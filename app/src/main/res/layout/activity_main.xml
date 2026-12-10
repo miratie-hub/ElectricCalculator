@@ -1,0 +1,332 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Main page: Option T "Eco stepper" (hero -> how-to -> steps 1..5). -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    tools:context=".MainActivity">
+
+    <!-- Title bar: app name + labelled Bills / About actions -->
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/toolbar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:title="@string/app_name">
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="end"
+            android:layout_marginEnd="6dp"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/action_bills"
+                style="@style/Widget.Eco.ToolbarAction"
+                android:contentDescription="@string/action_bills_desc"
+                android:text="@string/action_bills"
+                app:drawableTint="@color/eco_primary"
+                app:drawableTopCompat="@drawable/ic_history" />
+
+            <TextView
+                android:id="@+id/action_about"
+                style="@style/Widget.Eco.ToolbarAction"
+                android:contentDescription="@string/action_about_desc"
+                android:text="@string/action_about"
+                app:drawableTint="@color/eco_primary"
+                app:drawableTopCompat="@drawable/ic_info" />
+        </LinearLayout>
+    </com.google.android.material.appbar.MaterialToolbar>
+
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/scroll"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:clipToPadding="false"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:id="@+id/content"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingStart="16dp"
+            android:paddingTop="4dp"
+            android:paddingEnd="16dp"
+            android:paddingBottom="24dp">
+
+            <!-- Both outputs (final cost, total charges, rebate) -->
+            <include
+                android:id="@+id/hero"
+                layout="@layout/view_hero" />
+
+            <!-- How-to card: opens by itself on first launch, then collapsed -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/card_howto"
+                style="@style/Widget.Eco.Card"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:layout_marginBottom="12dp"
+                android:clickable="true"
+                android:contentDescription="@string/howto_toggle_desc"
+                android:focusable="true"
+                app:contentPaddingBottom="12dp"
+                app:contentPaddingTop="12dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <ImageView
+                            android:layout_width="20dp"
+                            android:layout_height="20dp"
+                            android:importantForAccessibility="no"
+                            android:src="@drawable/ic_bulb"
+                            app:tint="@color/eco_primary" />
+
+                        <TextView
+                            android:id="@+id/tv_howto_title"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="10dp"
+                            android:layout_weight="1"
+                            android:text="@string/howto_collapsed"
+                            android:textAppearance="@style/TextAppearance.Eco.Body" />
+
+                        <ImageView
+                            android:id="@+id/iv_howto_chevron"
+                            android:layout_width="22dp"
+                            android:layout_height="22dp"
+                            android:importantForAccessibility="no"
+                            android:src="@drawable/ic_expand_more"
+                            app:tint="@color/eco_muted" />
+                    </LinearLayout>
+
+                    <TextView
+                        android:id="@+id/tv_howto_steps"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="30dp"
+                        android:layout_marginTop="8dp"
+                        android:lineSpacingExtra="5dp"
+                        android:text="@string/howto_main_steps"
+                        android:textAppearance="@style/TextAppearance.Eco.Body"
+                        android:textSize="13.5sp"
+                        android:visibility="gone" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Steps 1-3 -->
+            <include
+                android:id="@+id/form"
+                layout="@layout/view_bill_form" />
+
+            <!-- Step 4 · Reset / Calculate -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <com.example.electriccalculator.ui.StepIndicator
+                    android:id="@+id/step_4"
+                    android:layout_width="wrap_content"
+                    android:layout_height="match_parent"
+                    app:stepNumber="4" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="12dp"
+                    android:layout_marginBottom="12dp"
+                    android:layout_weight="1"
+                    android:orientation="horizontal">
+
+                    <Button
+                        android:id="@+id/btn_reset"
+                        style="?attr/materialButtonOutlinedStyle"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="10dp"
+                        android:layout_weight="0.62"
+                        android:text="@string/btn_reset" />
+
+                    <Button
+                        android:id="@+id/btn_calculate"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="@string/btn_calculate"
+                        app:icon="@drawable/ic_bolt" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- Step 5 · Breakdown (placeholder before Calculate) -->
+            <LinearLayout
+                android:id="@+id/step_5_row"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <com.example.electriccalculator.ui.StepIndicator
+                    android:id="@+id/step_5"
+                    android:layout_width="wrap_content"
+                    android:layout_height="match_parent"
+                    app:showBottomLine="false"
+                    app:stepNumber="5" />
+
+                <FrameLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="12dp"
+                    android:layout_weight="1">
+
+                    <TextView
+                        android:id="@+id/step_5_placeholder"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/bg_placeholder"
+                        android:drawablePadding="6dp"
+                        android:gravity="center"
+                        android:padding="20dp"
+                        android:text="@string/placeholder_breakdown"
+                        android:textAppearance="@style/TextAppearance.Eco.Muted"
+                        android:textSize="13.5sp"
+                        app:drawableTint="@color/eco_outline"
+                        app:drawableTopCompat="@drawable/ic_receipt" />
+
+                    <com.google.android.material.card.MaterialCardView
+                        android:id="@+id/card_result"
+                        style="@style/Widget.Eco.Card"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:visibility="gone"
+                        tools:visibility="visible">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="@string/step_breakdown"
+                                android:textAppearance="@style/TextAppearance.Eco.CardTitle" />
+
+                            <LinearLayout
+                                android:id="@+id/breakdown_rows"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:orientation="vertical" />
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="12dp"
+                                android:orientation="horizontal">
+
+                                <TextView
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="1"
+                                    android:text="@string/label_total_charges"
+                                    android:textAppearance="@style/TextAppearance.Eco.Body" />
+
+                                <TextView
+                                    android:id="@+id/tv_result_total"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:fontFeatureSettings="tnum"
+                                    android:textAppearance="@style/TextAppearance.Eco.Body"
+                                    tools:text="RM 163.17" />
+                            </LinearLayout>
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="6dp"
+                                android:orientation="horizontal">
+
+                                <TextView
+                                    android:id="@+id/tv_result_rebate_label"
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="1"
+                                    android:textAppearance="@style/TextAppearance.Eco.Body"
+                                    tools:text="Rebate (5%)" />
+
+                                <TextView
+                                    android:id="@+id/tv_result_rebate"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:fontFeatureSettings="tnum"
+                                    android:textAppearance="@style/TextAppearance.Eco.Body"
+                                    tools:text="– RM 8.16" />
+                            </LinearLayout>
+
+                            <View
+                                android:layout_width="match_parent"
+                                android:layout_height="1dp"
+                                android:layout_marginTop="10dp"
+                                android:background="@color/eco_card_border" />
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="10dp"
+                                android:orientation="horizontal">
+
+                                <TextView
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="1"
+                                    android:text="@string/label_final_cost"
+                                    android:textColor="@color/eco_primary"
+                                    android:textSize="20sp"
+                                    android:textStyle="bold" />
+
+                                <TextView
+                                    android:id="@+id/tv_result_final"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:fontFeatureSettings="tnum"
+                                    android:textColor="@color/eco_primary"
+                                    android:textSize="20sp"
+                                    android:textStyle="bold"
+                                    tools:text="RM 155.01" />
+                            </LinearLayout>
+
+                            <!-- Energy-saving tip (extra notice) -->
+                            <TextView
+                                android:id="@+id/tv_tip"
+                                style="@style/Widget.Eco.Notice"
+                                android:layout_marginTop="12dp"
+                                android:layout_marginBottom="12dp"
+                                app:drawableStartCompat="@drawable/ic_eco"
+                                tools:text="@string/tip_block_3" />
+
+                            <Button
+                                android:id="@+id/btn_save"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:text="@string/btn_save"
+                                app:icon="@drawable/ic_save" />
+                        </LinearLayout>
+                    </com.google.android.material.card.MaterialCardView>
+                </FrameLayout>
+            </LinearLayout>
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+</LinearLayout>

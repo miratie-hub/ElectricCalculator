@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Light-green rounded square behind small icons (detail rows, About cards). -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="@color/eco_container" />
+    <corners android:radius="11dp" />
+</shape>

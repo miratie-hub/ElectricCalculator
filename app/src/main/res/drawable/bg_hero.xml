@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Green hero card. The decorative leaf-arc circle is a child view; the card clips it (see HeroCard). -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="@color/eco_primary" />
+    <corners android:radius="22dp" />
+</shape>

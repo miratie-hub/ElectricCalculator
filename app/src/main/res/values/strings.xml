@@ -1,0 +1,162 @@
+<resources>
+    <string name="app_name">Electric Calculator</string>
+
+    <!-- Months (index 0 = January) -->
+    <string-array name="months">
+        <item>January</item>
+        <item>February</item>
+        <item>March</item>
+        <item>April</item>
+        <item>May</item>
+        <item>June</item>
+        <item>July</item>
+        <item>August</item>
+        <item>September</item>
+        <item>October</item>
+        <item>November</item>
+        <item>December</item>
+    </string-array>
+
+    <!-- Screen titles -->
+    <string name="title_history">Saved Bills</string>
+    <string name="title_detail">Bill Details</string>
+    <string name="title_edit">Edit Bill</string>
+    <string name="title_about">About</string>
+
+    <!-- Title bar actions -->
+    <string name="action_bills">Bills</string>
+    <string name="action_about">About</string>
+    <string name="action_bills_desc">Open saved bills</string>
+    <string name="action_about_desc">About this app</string>
+
+    <!-- Hero card -->
+    <string name="hero_label_estimate">Your estimate · %1$s</string>
+    <string name="hero_label_final">Final cost · %1$s</string>
+    <string name="hero_hint_start">Complete steps 1 to 4 to see your final cost.</string>
+    <string name="hero_hint_error">Fix the highlighted field, then tap Calculate.</string>
+    <string name="hero_total_label">Total charges</string>
+    <string name="hero_rebate_label">Rebate %1$s</string>
+    <string name="minus_amount">– %1$s</string>
+    <string name="zero_amount" translatable="false">RM 0.00</string>
+
+    <!-- How-to card (main page) -->
+    <string name="howto_collapsed"><b>How to use:</b> follow steps 1 to 5 below.</string>
+    <string name="howto_expanded_title">How to use</string>
+    <string name="howto_toggle_desc">Show or hide instructions</string>
+    <string name="howto_main_steps" formatted="false">1. Choose the billing month.\n2. Enter the units used (1 – 1000 kWh).\n3. Slide to set your rebate (0 – 5%).\n4. Tap Calculate.\n5. Check the breakdown, then tap Save to my bills.</string>
+
+    <!-- Input form (steps 1-3) -->
+    <string name="step_month">Billing month</string>
+    <string name="step_units">Electricity used</string>
+    <string name="step_rebate">Rebate</string>
+    <string name="step_breakdown">Bill breakdown</string>
+    <string name="hint_month">Month</string>
+    <string name="hint_units">Units used</string>
+    <string name="hint_units_placeholder">e.g. 350</string>
+    <string name="suffix_kwh" translatable="false">kWh</string>
+    <string name="helper_units">Enter a whole number from 1 to 1000</string>
+    <string name="notice_block">Units %1$d–%2$d are charged at %3$s sen/kWh.</string>
+    <string name="rebate_tick_0" translatable="false">0%</string>
+    <string name="rebate_tick_1" translatable="false">1%</string>
+    <string name="rebate_tick_2" translatable="false">2%</string>
+    <string name="rebate_tick_3" translatable="false">3%</string>
+    <string name="rebate_tick_4" translatable="false">4%</string>
+    <string name="rebate_tick_5" translatable="false">5%</string>
+    <string name="rebate_slider_desc">Rebate percentage, 0 to 5 percent</string>
+
+    <!-- Main page actions and result -->
+    <string name="btn_reset">Reset</string>
+    <string name="btn_calculate">Calculate</string>
+    <string name="btn_save">Save to my bills</string>
+    <string name="placeholder_breakdown">Your bill breakdown will appear here after you tap <b>Calculate</b>.</string>
+    <string name="breakdown_range">%1$d–%2$d kWh</string>
+    <string name="breakdown_detail">%1$d kWh × %2$s sen</string>
+    <string name="label_total_charges">Total charges</string>
+    <string name="label_rebate_pct">Rebate (%1$s)</string>
+    <string name="label_final_cost">Final cost</string>
+    <string name="block_badge" translatable="false">B%1$d</string>
+
+    <!-- Saving tips (extra notice) -->
+    <string name="tip_block_1">Great! All your units are at the lowest rate, 21.8 sen/kWh.</string>
+    <string name="tip_block_2">Tip: staying at or under 200 kWh keeps every unit at 21.8 sen.</string>
+    <string name="tip_block_3">Tip: staying at or under 300 kWh keeps every unit at 33.4 sen or less.</string>
+    <string name="tip_block_4">Tip: units above 600 kWh cost 54.6 sen each. Staying at or under 600 kWh avoids the highest rate.</string>
+
+    <!-- Validation / notices -->
+    <string name="error_units_required">Please enter the electricity units used</string>
+    <string name="error_units_invalid">Please enter a whole number</string>
+    <string name="error_units_range">Units must be between %1$d and %2$d kWh</string>
+    <string name="notice_saved">Bill for %1$s saved</string>
+    <string name="notice_save_failed">Could not save the bill. Please try again.</string>
+    <string name="notice_updated">Bill updated</string>
+    <string name="notice_update_failed">Could not update the bill. Please try again.</string>
+    <string name="notice_deleted">Bill for %1$s deleted</string>
+    <string name="notice_delete_failed">Could not delete the bill. Please try again.</string>
+    <string name="notice_restored">Bill restored</string>
+    <string name="notice_record_missing">This bill no longer exists</string>
+    <string name="action_view">View</string>
+    <string name="action_undo">Undo</string>
+    <string name="action_ok">OK</string>
+
+    <!-- Duplicate month dialog -->
+    <string name="dialog_duplicate_title">%1$s already saved</string>
+    <string name="dialog_duplicate_message">A bill for %1$s already exists. Do you want to replace it or keep both?</string>
+    <string name="dialog_replace">Replace</string>
+    <string name="dialog_keep_both">Keep both</string>
+    <string name="dialog_cancel">Cancel</string>
+
+    <!-- Saved Bills -->
+    <string name="history_hint">Tap a bill to view details, edit or delete it.</string>
+    <string name="history_empty_title">No bills saved yet</string>
+    <string name="history_empty_text">Calculate a bill on the main page and tap <b>Save to my bills</b>. It will appear here.</string>
+    <string name="history_go_to_calculator">Go to calculator</string>
+    <string name="history_item_desc">%1$s, final cost %2$s. Opens details.</string>
+
+    <!-- Bill Details -->
+    <string name="label_detail_month">Month</string>
+    <string name="label_detail_units">Units used</string>
+    <string name="label_detail_total">Total charges</string>
+    <string name="label_detail_rebate">Rebate</string>
+    <string name="label_detail_final">Final cost</string>
+    <string name="value_units">%1$d kWh</string>
+    <string name="value_rebate">%1$s (– %2$s)</string>
+    <string name="btn_edit">Edit</string>
+    <string name="btn_delete">Delete</string>
+    <string name="dialog_delete_title">Delete bill?</string>
+    <string name="dialog_delete_message">The bill for %1$s will be deleted. You can undo this straight after.</string>
+    <string name="detail_card_title">Bill details</string>
+    <string name="detail_saved_on">Saved on %1$s</string>
+
+    <!-- Edit Bill -->
+    <string name="edit_notice">Change any value below. Charges are recalculated before saving.</string>
+    <string name="preview_new">New final cost</string>
+    <string name="preview_previous">Previously</string>
+    <string name="preview_invalid">Enter valid units to see the new cost</string>
+    <string name="btn_cancel">Cancel</string>
+    <string name="btn_update">Update bill</string>
+
+    <!-- About page. TODO: replace the placeholder student details below with your own. -->
+    <string name="about_student_photo_desc">Student photo</string>
+    <string name="about_student_name">YOUR FULL NAME</string>
+    <string name="about_student_id">Student ID: 20XXXXXXXX</string>
+    <string name="about_course">ICT602 · Mobile Technology and Development</string>
+    <string name="about_tagline">Estimate your monthly electricity bill in seconds.</string>
+    <string name="about_website_label">App website</string>
+    <string name="about_website_url" translatable="false">https://github.com/miratie-hub/ElectricCalculator</string>
+    <string name="about_open_link_failed">No app available to open the link</string>
+    <string name="about_howto_title">How to use</string>
+    <string name="about_howto_collapsed">6 quick steps · tap to open</string>
+    <string name="about_howto_expanded">6 quick steps</string>
+    <string name="about_step_1">Pick the <b>month</b>.</string>
+    <string name="about_step_2">Enter <b>units used</b> (1 – 1000 kWh).</string>
+    <string name="about_step_3" formatted="false">Slide to set the <b>rebate</b> (0 – 5%).</string>
+    <string name="about_step_4">Tap <b>Calculate</b> to see the total and final cost.</string>
+    <string name="about_step_5">Tap <b>Save to my bills</b>.</string>
+    <string name="about_step_6">Open <b>Bills</b> to view, edit or delete a bill.</string>
+    <string name="about_rates_title">Tariff rates (sen/kWh)</string>
+    <string name="about_rate_range">%1$d – %2$d kWh</string>
+    <string name="about_rate_value">%1$s sen</string>
+    <string name="about_website_desc">Open the app website %1$s</string>
+    <string name="about_howto_toggle_desc">How to use. Tap to show or hide the steps.</string>
+    <string name="about_footer">© 2026 %1$s · All rights reserved · v%2$s</string>
+</resources>

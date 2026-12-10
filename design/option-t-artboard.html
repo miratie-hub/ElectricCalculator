@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Electric Calculator – Option T (Eco stepper) artboard</title>
+<style>
+  :root{
+    --g:#2D7D50; --gd:#1F5E3B; --g2:#4CA36E; --gl:#E3F1E6; --bg:#F1F6F1; --line:#BFDDC5; --bd:#DCE8DE;
+    --ink:#17261C; --mut:#5B6B60; --err:#B3261E; --errbg:#FCEEEE;
+    --b1:#1E7F3A; --b2:#9A5B00; --b3:#C0410C; --b4:#A61B1B; --pin:#6D28D9;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:#fff;color:#111;font-family:Roboto,"Segoe UI",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+  .board{width:1800px;padding:40px 44px 80px}
+  h1{font-size:30px;margin:0 0 8px}
+  h2{font-size:22px;margin:48px 0 6px;display:flex;align-items:center;gap:10px}
+  .lead{font-size:15px;color:#444;line-height:1.55;max-width:1300px;margin:0}
+  .badge{font-size:12px;font-weight:700;border-radius:999px;padding:3px 10px;background:var(--g);color:#fff}
+  .legend{display:flex;gap:26px;margin-top:16px;font-size:13.5px;color:#333;align-items:center;flex-wrap:wrap}
+  .legend .pin{position:static;display:inline-grid;vertical-align:middle}
+  .row{display:flex;gap:44px;align-items:flex-start;flex-wrap:wrap;margin-top:18px}
+  .col{width:384px}
+  .cap{font-size:12.5px;font-weight:700;letter-spacing:.06em;color:#666;text-transform:uppercase;margin:0 0 10px 4px}
+
+  /* ---------- phone ---------- */
+  .phone{width:384px;background:var(--bg);border:12px solid #1d1d1f;border-radius:46px;overflow:hidden;position:relative;color:var(--ink)}
+  .phone.crop{height:860px}
+  .phone.crop:after{content:"";position:absolute;left:0;right:0;bottom:0;height:90px;background:linear-gradient(rgba(241,246,241,0),var(--bg))}
+  .status{height:34px;display:flex;justify-content:space-between;align-items:center;padding:6px 26px 0;font-size:13.5px;font-weight:600}
+  .status i{font-style:normal;letter-spacing:2px;font-size:11px}
+  .appbar{display:flex;align-items:center;gap:14px;padding:8px 14px 10px 18px;position:relative}
+  .appbar .title{flex:1;font-size:22px;font-weight:600;letter-spacing:-.2px}
+  .appbar .act{display:flex;flex-direction:column;align-items:center;color:var(--g);font-size:11px;font-weight:700;gap:1px;min-width:40px}
+  .appbar svg{width:22px;height:22px;fill:currentColor}
+  .appbar .back{width:24px;height:24px;fill:var(--ink)}
+  .content{padding:4px 16px 18px}
+  .homebar{width:120px;height:4px;border-radius:2px;background:#9aa39c;margin:8px auto 10px}
+  svg.i{width:18px;height:18px;fill:currentColor;flex:none}
+
+  .hero{background:var(--g);color:#fff;border-radius:22px;padding:16px 20px 18px;position:relative;overflow:hidden}
+  .hero:before{content:"";position:absolute;width:210px;height:210px;border-radius:50%;background:var(--g2);opacity:.55;top:-110px;right:-70px}
+  .hero > *{position:relative}
+  .hero .lbl{font-size:13.5px;font-weight:600;opacity:.92}
+  .hero .big{font-size:42px;font-weight:700;letter-spacing:-.8px;line-height:1.1;margin:2px 0 6px;font-variant-numeric:tabular-nums}
+  .hero .sub{display:flex;gap:30px}
+  .hero .sub small{display:block;font-size:12.5px;opacity:.88}
+  .hero .sub b{font-size:18px;font-variant-numeric:tabular-nums}
+  .hero.muted .big{opacity:.55}
+  .hero .hint{font-size:13px;opacity:.9}
+
+  .card{background:#fff;border:1px solid var(--bd);border-radius:18px;padding:14px 16px;position:relative}
+  .howto{display:flex;align-items:center;gap:10px;margin:12px 0;font-size:14px}
+  .howto .bulb{color:var(--g)}
+  .howto .grow{flex:1}
+  .howto ol{margin:8px 0 2px;padding-left:20px;font-size:13px;line-height:1.6;color:#2b3a30}
+
+  .steps{position:relative;margin-top:4px}
+  .steps:before{content:"";position:absolute;left:12px;top:24px;bottom:26px;width:3px;background:var(--line);border-radius:2px}
+  .step{display:flex;gap:12px;margin-bottom:12px;position:relative}
+  .dot{flex:none;width:27px;height:27px;border-radius:50%;background:var(--g);color:#fff;font-size:13px;font-weight:700;display:grid;place-items:center;margin-top:16px;z-index:1;box-shadow:0 0 0 4px var(--bg)}
+  .dot.todo{background:#fff;color:var(--g);border:2px solid var(--g)}
+  .step > .card,.step > .btns{flex:1}
+  .h{font-weight:600;font-size:15.5px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center}
+
+  .select{border:1.5px solid var(--line);border-radius:12px;padding:10px 12px 10px 16px;display:flex;justify-content:space-between;align-items:center;font-size:19px;font-weight:600;position:relative}
+  .select small{display:block;font-size:11px;color:var(--mut);font-weight:600}
+  .field{border:2px solid var(--g);border-radius:12px;padding:6px 14px 8px;position:relative}
+  .field .fl{font-size:11.5px;color:var(--g);font-weight:700}
+  .field .fv{font-size:23px;font-weight:600;display:flex;justify-content:space-between;align-items:baseline}
+  .field .fv span{font-size:14px;color:var(--mut);font-weight:600}
+  .field.blank{border:1.5px solid var(--line)}
+  .field.blank .fl{color:var(--mut)}
+  .field.blank .fv{color:#9aa69e;font-weight:400;font-size:18px}
+  .field.err{border-color:var(--err);background:#fff}
+  .field.err .fl{color:var(--err)}
+  .field.err .erricon{fill:var(--err);width:20px;height:20px}
+  .helper{font-size:12.5px;color:var(--mut);margin:6px 4px 8px}
+  .errtxt{font-size:12.5px;color:var(--err);margin:6px 4px 8px;font-weight:600}
+  .notice{background:var(--gl);border-radius:10px;padding:8px 10px;font-size:12.8px;color:var(--gd);display:flex;gap:8px;align-items:flex-start;position:relative;line-height:1.35}
+
+  .chip{background:var(--gl);color:var(--gd);font-weight:800;font-size:12.5px;border-radius:999px;padding:3px 11px}
+  .slider{position:relative;height:30px;margin:4px 6px 0}
+  .slider .track{position:absolute;left:0;right:0;top:13px;height:5px;border-radius:3px;background:var(--line)}
+  .slider .fill{position:absolute;left:0;top:13px;height:5px;border-radius:3px;background:var(--g)}
+  .slider .tk{position:absolute;top:14px;width:3px;height:3px;border-radius:50%;background:#fff;opacity:.9}
+  .slider .thumb{position:absolute;top:5px;width:21px;height:21px;border-radius:50%;background:var(--g);border:3px solid #fff;box-shadow:0 0 0 1.5px var(--g);transform:translateX(-50%)}
+  .ticks{display:flex;justify-content:space-between;font-size:11.5px;color:var(--mut);margin:0 0 2px}
+
+  .btns{display:flex;gap:10px;position:relative}
+  .btn{border-radius:16px;padding:14px 12px;font-weight:700;font-size:16px;text-align:center;display:flex;align-items:center;justify-content:center;gap:7px}
+  .btn svg{width:19px;height:19px;fill:currentColor}
+  .btn.out{border:1.5px solid var(--line);color:var(--g);background:#fff;flex:0 0 38%}
+  .btn.fill{background:var(--g);color:#fff;flex:1}
+  .btn.tonal{background:var(--gl);color:var(--gd);flex:1}
+  .btn.danger{border:1.5px solid #E5B9B5;color:var(--err);background:#fff;flex:1}
+  .btn.full{width:100%}
+
+  .brow{display:flex;align-items:center;gap:10px;margin:9px 0}
+  .bk{width:28px;height:22px;border-radius:6px;color:#fff;font-size:11px;font-weight:800;display:grid;place-items:center;flex:none}
+  .brow .t{flex:1;font-size:14.5px;line-height:1.15}
+  .brow .t small{display:block;color:var(--mut);font-size:12.3px}
+  .amt{font-weight:700;font-size:14.5px;font-variant-numeric:tabular-nums}
+  .kv{display:flex;justify-content:space-between;font-size:14.8px;margin:7px 0;font-variant-numeric:tabular-nums}
+  .final{display:flex;justify-content:space-between;color:var(--g);font-weight:800;font-size:20px;border-top:1px solid var(--bd);padding-top:11px;margin-top:9px;font-variant-numeric:tabular-nums}
+  .tip{background:var(--gl);border-radius:12px;padding:9px 12px;font-size:13px;color:var(--gd);margin:12px 0;display:flex;gap:8px;line-height:1.35}
+  .placeholder{border:1.5px dashed var(--line);background:transparent;color:var(--mut);font-size:13.5px;text-align:center;padding:22px 16px}
+
+  /* list */
+  .hinttxt{font-size:13.5px;color:var(--mut);margin:2px 4px 12px}
+  .lrow{display:flex;align-items:center;gap:14px;background:#fff;border:1px solid var(--bd);border-radius:18px;padding:12px 14px;margin-bottom:10px;position:relative}
+  .leaf{width:52px;height:44px;border-radius:6px 22px 6px 22px;background:var(--gl);color:var(--g);font-weight:800;font-size:13.5px;display:grid;place-items:center;flex:none}
+  .lrow .m{flex:1;font-size:16.5px;font-weight:600}
+  .lrow .c{font-size:16.5px;font-weight:700;font-variant-numeric:tabular-nums}
+  .lrow svg{width:20px;height:20px;fill:#9aa69e}
+  .empty{text-align:center;padding:70px 26px 40px;color:var(--mut)}
+  .empty .em{width:86px;height:86px;border-radius:24px 46px 24px 46px;background:var(--gl);display:grid;place-items:center;margin:0 auto 16px}
+  .empty .em svg{width:44px;height:44px;fill:var(--g)}
+  .empty b{display:block;color:var(--ink);font-size:18px;margin-bottom:6px}
+
+  /* detail */
+  .dl{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid #EEF3EF;font-size:15px}
+  .dl:last-child{border-bottom:0}
+  .dl .ic{width:34px;height:34px;border-radius:10px;background:var(--gl);color:var(--g);display:grid;place-items:center;flex:none}
+  .dl .k{flex:1;color:var(--mut)}
+  .dl .v{font-weight:700;font-variant-numeric:tabular-nums}
+  .dl.fin .v{color:var(--g);font-size:18px}
+
+  /* about */
+  .profile{background:var(--g);color:#fff;border-radius:22px;padding:22px 18px 18px;text-align:center;position:relative;overflow:hidden}
+  .profile:before{content:"";position:absolute;width:220px;height:220px;border-radius:50%;background:var(--g2);opacity:.5;top:-120px;right:-80px}
+  .profile > *{position:relative}
+  .avatar{width:96px;height:96px;border-radius:50%;background:#D9EBDD;border:4px solid #fff;margin:0 auto 10px;display:grid;place-items:center;overflow:hidden}
+  .avatar svg{width:70px;height:70px;fill:#8DB89A;margin-top:14px}
+  .profile .nm{font-size:20px;font-weight:700}
+  .profile .sid{font-size:13.5px;opacity:.9;margin-top:2px}
+  .profile .course{display:inline-block;margin-top:10px;background:rgba(255,255,255,.18);border-radius:999px;padding:5px 12px;font-size:12.5px;font-weight:600}
+  .sec{font-size:13px;font-weight:800;letter-spacing:.05em;color:var(--g);text-transform:uppercase;margin:16px 4px 8px}
+  .p{font-size:14px;line-height:1.5;color:#2b3a30;margin:0}
+  .link{display:flex;align-items:center;gap:12px}
+  .link .u{flex:1;min-width:0}
+  .link .u b{display:block;font-size:15px}
+  .link .u span{display:block;font-size:13px;color:var(--g);text-decoration:underline;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .link .ic{width:40px;height:40px;border-radius:12px;background:var(--gl);display:grid;place-items:center;color:var(--g)}
+  .mini{position:relative;padding-left:6px}
+  .mini .s{display:flex;gap:10px;font-size:13.5px;line-height:1.4;margin:0 0 9px;position:relative}
+  .mini .s .n{flex:none;width:22px;height:22px;border-radius:50%;background:var(--g);color:#fff;font-size:11.5px;font-weight:700;display:grid;place-items:center;z-index:1}
+  .mini:before{content:"";position:absolute;left:16px;top:10px;bottom:14px;width:2px;background:var(--line)}
+  .rates .brow{margin:7px 0}
+  .foot{text-align:center;font-size:12.5px;color:var(--mut);margin:16px 0 4px;line-height:1.6}
+
+  /* components */
+  .sheet{background:var(--bg);border-radius:24px;padding:18px;width:384px;border:1px solid var(--bd)}
+  .snack{background:#1E2B23;color:#EAF3EC;border-radius:12px;padding:13px 16px;display:flex;align-items:center;justify-content:space-between;font-size:14px;margin-bottom:10px;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+  .snack b{color:#9FE0B0;font-size:13.5px;letter-spacing:.04em}
+  .dialog{background:#fff;border-radius:26px;padding:22px 22px 14px;margin:14px 0;box-shadow:0 6px 24px rgba(0,0,0,.12);position:relative}
+  .dialog .dt{font-size:20px;font-weight:600;margin-bottom:8px}
+  .dialog .dm{font-size:14px;color:#3d4b42;line-height:1.5}
+  .dialog .da{display:flex;justify-content:flex-end;gap:18px;margin-top:16px;font-weight:700;font-size:14.5px;color:var(--g)}
+  .dialog .da .red{color:var(--err)}
+  .dialog .da .ghost{color:var(--mut)}
+
+  /* icon + splash */
+  .icons{display:flex;gap:20px;align-items:flex-end}
+  .lic{width:128px;height:128px;border-radius:30px;background:var(--g);position:relative;overflow:hidden;display:grid;place-items:center}
+  .lic:before{content:"";position:absolute;width:120px;height:120px;border-radius:50%;background:var(--g2);opacity:.9;top:-50px;right:-46px}
+  .lic svg{position:relative;width:64px;height:64px;fill:#0F1A13}
+  .lic.round{border-radius:50%;width:96px;height:96px}
+  .lic.round svg{width:48px;height:48px}
+  .lic.sm{width:64px;height:64px;border-radius:16px}
+  .lic.sm svg{width:32px;height:32px}
+  .lic.sm:before{width:60px;height:60px;top:-25px;right:-23px}
+  .iclbl{font-size:12px;color:#555;text-align:center;margin-top:6px}
+  .splash{height:560px;background:var(--g);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;gap:18px;position:relative}
+  .splash .lic{box-shadow:0 10px 30px rgba(0,0,0,.25)}
+  .splash .sn{font-size:22px;font-weight:700}
+  .splash .sf{position:absolute;bottom:26px;font-size:12px;opacity:.8}
+  .swatches{display:flex;flex-wrap:wrap;gap:10px}
+  .sw{width:112px;font-size:11.5px;color:#444}
+  .sw div{height:46px;border-radius:12px;margin-bottom:5px;border:1px solid rgba(0,0,0,.06)}
+
+  /* annotations */
+  .pin{position:absolute;top:-9px;right:-9px;width:24px;height:24px;border-radius:50%;background:var(--pin);color:#fff;font-size:12.5px;font-weight:800;display:grid;place-items:center;box-shadow:0 2px 6px rgba(109,40,217,.45);z-index:5;font-style:normal}
+  .notes{margin:16px 2px 0;padding:0;list-style:none}
+  .notes li{display:flex;gap:10px;font-size:13.5px;line-height:1.45;margin-bottom:10px;color:#222}
+  .notes li .pin{position:static;flex:none;width:22px;height:22px;font-size:11.5px}
+  .sup{color:var(--pin);font-weight:700;font-size:12px;white-space:nowrap}
+  .new{font-size:10.5px;font-weight:800;color:#fff;background:var(--g);border-radius:6px;padding:1px 6px;margin-left:4px;vertical-align:1px}
+
+  /* about variants */
+  .tagline{font-size:13px;opacity:.92;margin-top:8px;line-height:1.4}
+  .acc{display:flex;align-items:center;gap:12px}
+  .acc .ic{width:38px;height:38px;border-radius:12px;background:var(--gl);color:var(--g);display:grid;place-items:center;flex:none}
+  .acc .tx{flex:1}
+  .acc .tx b{display:block;font-size:15px}
+  .acc .tx span{font-size:12.5px;color:var(--mut)}
+  .acc svg.chev{width:22px;height:22px;fill:var(--mut)}
+  .tiles{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .tile{background:#fff;border:1px solid var(--bd);border-radius:14px;padding:10px 12px;display:flex;gap:10px;align-items:center}
+  .tile b{display:block;font-size:14.5px;font-variant-numeric:tabular-nums}
+  .tile span{font-size:11.8px;color:var(--mut)}
+  .tile span.bk{color:#fff;font-size:11px}
+  .seg{display:flex;background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px;margin:12px 0}
+  .seg div{flex:1;text-align:center;font-size:13px;font-weight:700;color:var(--mut);padding:8px 0;border-radius:999px}
+  .seg .on{background:var(--g);color:#fff}
+  .mini-head{display:flex;gap:14px;align-items:center;background:var(--g);color:#fff;border-radius:22px;padding:16px;position:relative;overflow:hidden}
+  .mini-head:before{content:"";position:absolute;width:180px;height:180px;border-radius:50%;background:var(--g2);opacity:.5;top:-100px;right:-70px}
+  .mini-head > *{position:relative}
+  .mini-head .avatar{width:64px;height:64px;margin:0;border-width:3px}
+  .mini-head .avatar svg{width:48px;height:48px;margin-top:10px}
+  .wc{display:inline-block;font-size:12px;font-weight:800;border-radius:999px;padding:3px 10px;margin-left:6px}
+  .wc.bad{background:#FDECEC;color:#A12622}
+  .wc.good{background:var(--gl);color:var(--gd)}
+
+  /* rubric table */
+  table{border-collapse:separate;border-spacing:0;width:100%;margin-top:14px;font-size:14px}
+  th{background:#F4F6F5;text-align:left;padding:12px 14px;font-size:12.5px;letter-spacing:.04em;text-transform:uppercase;color:#555;border-bottom:1px solid #e3e7e4}
+  td{padding:14px;border-bottom:1px solid #eef0ef;vertical-align:top;line-height:1.5}
+  td:first-child{font-weight:700;width:190px}
+  .lvl{display:inline-block;border-radius:999px;font-weight:800;font-size:12px;padding:3px 10px;white-space:nowrap}
+  .lvl.lo{background:#FDECEC;color:#A12622}
+  .lvl.mid{background:#FFF4DC;color:#8A5A00}
+  .lvl.hi{background:var(--gl);color:var(--gd)}
+  .recs{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:16px}
+  .rec{border:1px solid #e3e7e4;border-radius:18px;padding:16px 18px}
+  .rec h3{margin:0 0 8px;font-size:16px;display:flex;align-items:center;gap:8px}
+  .rec ul{margin:0;padding-left:18px;font-size:13.8px;line-height:1.6;color:#222}
+  .dotc{width:12px;height:12px;border-radius:50%;display:inline-block}
+</style>
+</head>
+<body>
+
+<!-- ===== Icon sprite (Material Symbols paths) ===== -->
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="bolt" viewBox="0 0 24 24"><path d="M11 21h-1l1-7H7.5c-.88 0-.33-.75-.31-.78C8.48 10.94 10.42 7.54 13.01 3h1l-1 7h3.51c.4 0 .62.19.4.66C12.97 17.55 11 21 11 21z"/></symbol>
+  <symbol id="history" viewBox="0 0 24 24"><path d="M13 3a9 9 0 0 0-9 9H1l3.89 3.89.07.14L9 12H6c0-3.87 3.13-7 7-7s7 3.13 7 7-3.13 7-7 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42A8.954 8.954 0 0 0 13 21a9 9 0 0 0 0-18zm-1 5v5l4.28 2.54.72-1.21-3.5-2.08V8H12z"/></symbol>
+  <symbol id="info" viewBox="0 0 24 24"><path d="M11 7h2v2h-2zm0 4h2v6h-2zm1-9C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z"/></symbol>
+  <symbol id="back" viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></symbol>
+  <symbol id="chev" viewBox="0 0 24 24"><path d="M10 6 8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></symbol>
+  <symbol id="more" viewBox="0 0 24 24"><path d="M16.59 8.59 12 13.17 7.41 8.59 6 10l6 6 6-6z"/></symbol>
+  <symbol id="less" viewBox="0 0 24 24"><path d="M12 8l-6 6 1.41 1.41L12 10.83l4.59 4.58L18 14z"/></symbol>
+  <symbol id="drop" viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></symbol>
+  <symbol id="bulb" viewBox="0 0 24 24"><path d="M9 21c0 .55.45 1 1 1h4c.55 0 1-.45 1-1v-1H9v1zm3-19C8.14 2 5 5.14 5 9c0 2.38 1.19 4.47 3 5.74V17c0 .55.45 1 1 1h6c.55 0 1-.45 1-1v-2.26c1.81-1.27 3-3.36 3-5.74 0-3.86-3.14-7-7-7z"/></symbol>
+  <symbol id="save" viewBox="0 0 24 24"><path d="M17 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14c1.1 0 2-.9 2-2V7l-4-4zm-5 16c-1.66 0-3-1.34-3-3s1.34-3 3-3 3 1.34 3 3-1.34 3-3 3zm3-10H5V5h10v4z"/></symbol>
+  <symbol id="edit" viewBox="0 0 24 24"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a.996.996 0 0 0 0-1.41l-2.34-2.34a.996.996 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></symbol>
+  <symbol id="del" viewBox="0 0 24 24"><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></symbol>
+  <symbol id="open" viewBox="0 0 24 24"><path d="M19 19H5V5h7V3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14c1.1 0 2-.9 2-2v-7h-2v7zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z"/></symbol>
+  <symbol id="eco" viewBox="0 0 24 24"><path d="M6.05 8.05a7.007 7.007 0 0 0-.02 9.88c1.47-3.4 4.09-6.24 7.36-7.93A15.952 15.952 0 0 0 8.4 19.94c2.6 1.23 5.8.78 7.95-1.37C19.83 15.09 20 4 20 4S8.91 4.17 6.05 8.05z"/></symbol>
+  <symbol id="err" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></symbol>
+  <symbol id="person" viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></symbol>
+  <symbol id="cal" viewBox="0 0 24 24"><path d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20a2 2 0 0 0 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V10h14v10zM9 14H7v-2h2v2zm4 0h-2v-2h2v2zm4 0h-2v-2h2v2zm-8 4H7v-2h2v2zm4 0h-2v-2h2v2zm4 0h-2v-2h2v2z"/></symbol>
+  <symbol id="receipt" viewBox="0 0 24 24"><path d="M18 17H6v-2h12v2zm0-4H6v-2h12v2zm0-4H6V7h12v2zM3 22l1.5-1.5L6 22l1.5-1.5L9 22l1.5-1.5L12 22l1.5-1.5L15 22l1.5-1.5L18 22l1.5-1.5L21 22V2l-1.5 1.5L18 2l-1.5 1.5L15 2l-1.5 1.5L12 2l-1.5 1.5L9 2 7.5 3.5 6 2 4.5 3.5 3 2v20z"/></symbol>
+  <symbol id="pct" viewBox="0 0 24 24"><path d="M7.5 11C9.43 11 11 9.43 11 7.5S9.43 4 7.5 4 4 5.57 4 7.5 5.57 11 7.5 11zm0-5C8.33 6 9 6.67 9 7.5S8.33 9 7.5 9 6 8.33 6 7.5 6.67 6 7.5 6zM4.0 18.59 18.59 4 20 5.41 5.41 20zM16.5 13c-1.93 0-3.5 1.57-3.5 3.5s1.57 3.5 3.5 3.5 3.5-1.57 3.5-3.5-1.57-3.5-3.5-3.5zm0 5c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/></symbol>
+  <symbol id="wallet" viewBox="0 0 24 24"><path d="M21 18v1c0 1.1-.9 2-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14c1.1 0 2 .9 2 2v1h-9a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h9zm-9-2h10V8H12v8zm4-2.5c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/></symbol>
+  <symbol id="school" viewBox="0 0 24 24"><path d="M5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82zM12 3 1 9l11 6 9-4.91V17h2V9L12 3z"/></symbol>
+  <symbol id="link" viewBox="0 0 24 24"><path d="M3.9 12c0-1.71 1.39-3.1 3.1-3.1h4V7H7c-2.76 0-5 2.24-5 5s2.24 5 5 5h4v-1.9H7c-1.71 0-3.1-1.39-3.1-3.1zM8 13h8v-2H8v2zm9-6h-4v1.9h4c1.71 0 3.1 1.39 3.1 3.1s-1.39 3.1-3.1 3.1h-4V17h4c2.76 0 5-2.24 5-5s-2.24-5-5-5z"/></symbol>
+</svg>
+
+<div class="board">
+  <h1>Electric Calculator · Option T “Eco stepper” applied to every screen</h1>
+  <p class="lead">This applies direction <b>T</b> from <i>Apps-Design.pdf</i> to the main page, the list, detail, edit and About pages, the dialogs and notices, and the launcher icon. The board only drew the main page and list rows, so the other screens are my extension of that style. All numbers come from the app's real calculator (sample: <b>November · 467 kWh · 5% rebate → Total RM 163.17 · Final RM 155.01</b>). Nothing has been changed in the app yet; this is a preview only.</p>
+  <div class="legend">
+    <span><i class="pin">1</i>&nbsp; Purple pins are my <b>proposed improvements</b>, explained under each phone</span>
+    <span class="sup">Supports "…"</span><span>= the rubric criterion it earns marks for</span>
+    <span><span class="new">NEW</span> = not in the current app</span>
+  </div>
+
+  <!-- ================= ABOUT: LESS WORDY ================= -->
+  <h2>0 · About page, less wordy (your feedback) <span class="badge">Update</span></h2>
+  <p class="lead">Same required content (photo, name, student ID, course code and name, clickable URL, detailed how-to, copyright), with much less text on screen. Long sections are <b>folded</b> and the tariff list becomes <b>four small tiles</b>. The rubric still counts the instructions because they are one tap away, and you open them in the demo video.</p>
+  <div class="row">
+
+    <div class="col">
+      <div class="cap">Variant A · Compact + fold-out (recommended) <span class="wc good">≈ 45 words</span></div>
+      <div class="phone">
+        <div class="status"><span>9:41</span><i>▮▮ ◔</i></div>
+        <div class="appbar"><svg class="back"><use href="#back"/></svg><div class="title">About</div></div>
+        <div class="content" style="min-height:700px">
+          <div class="profile"><i class="pin" style="top:10px;right:10px">A</i>
+            <div class="avatar"><svg><use href="#person"/></svg></div>
+            <div class="nm">YOUR FULL NAME</div>
+            <div class="sid">Student ID: 20XXXXXXXX</div>
+            <div class="course">ICT602 · Mobile Technology and Development</div>
+            <div class="tagline">Estimate your monthly electricity bill in seconds.</div>
+          </div>
+          <div class="card link" style="margin-top:12px"><i class="pin">B</i>
+            <span class="ic"><svg class="i"><use href="#link"/></svg></span>
+            <div class="u"><b>App website</b><span>github.com/your-username/ElectricCalculator</span></div>
+            <svg class="i" style="fill:var(--g)"><use href="#open"/></svg>
+          </div>
+          <div class="card acc" style="margin-top:10px"><i class="pin">C</i>
+            <span class="ic"><svg class="i"><use href="#bulb"/></svg></span>
+            <div class="tx"><b>How to use</b><span>6 quick steps · tap to open</span></div>
+            <svg class="chev"><use href="#more"/></svg>
+          </div>
+          <div class="sec" style="margin-top:14px">Tariff rates (sen/kWh)</div>
+          <div class="tiles" style="position:relative"><i class="pin">D</i>
+            <div class="tile"><span class="bk" style="background:var(--b1)">B1</span><div><b>21.8</b><span>1 – 200 kWh</span></div></div>
+            <div class="tile"><span class="bk" style="background:var(--b2)">B2</span><div><b>33.4</b><span>201 – 300 kWh</span></div></div>
+            <div class="tile"><span class="bk" style="background:var(--b3)">B3</span><div><b>51.6</b><span>301 – 600 kWh</span></div></div>
+            <div class="tile"><span class="bk" style="background:var(--b4)">B4</span><div><b>54.6</b><span>601 – 1000 kWh</span></div></div>
+          </div>
+          <div class="foot">© 2026 YOUR FULL NAME · All rights reserved · v1.0</div>
+        </div>
+        <div class="homebar"></div>
+      </div>
+      <ul class="notes">
+        <li><i class="pin">A</i><span>A <b>one-line tagline</b> inside the header replaces the "About this app" paragraph.</span></li>
+        <li><i class="pin">B</i><span>The <b>clickable URL</b> stays visible. <span class="sup">Supports "About · clickable URL"</span></span></li>
+        <li><i class="pin">C</i><span><b>How to use</b> folds into one row. Tap it to show the steps (next phone). <span class="sup">Supports "About · instructions"</span></span></li>
+        <li><i class="pin">D</i><span>The tariff list becomes <b>4 tiles</b>: numbers first, words second.</span></li>
+      </ul>
+    </div>
+
+    <div class="col">
+      <div class="cap">Variant A · after tapping “How to use”</div>
+      <div class="phone">
+        <div class="status"><span>9:41</span><i>▮▮ ◔</i></div>
+        <div class="appbar"><svg class="back"><use href="#back"/></svg><div class="title">About</div></div>
+        <div class="content" style="min-height:700px">
+          <div class="card link"><span class="ic"><svg class="i"><use href="#link"/></svg></span>
+            <div class="u"><b>App website</b><span>github.com/your-username/ElectricCalculator</span></div>
+            <svg class="i" style="fill:var(--g)"><use href="#open"/></svg></div>
+          <div class="card" style="margin-top:10px">
+            <div class="acc"><span class="ic"><svg class="i"><use href="#bulb"/></svg></span>
+              <div class="tx"><b>How to use</b><span>6 quick steps</span></div>
+              <svg class="chev"><use href="#less"/></svg></div>
+            <div class="mini" style="margin-top:14px">
+              <div class="s"><span class="n">1</span><span>Pick the <b>month</b>.</span></div>
+              <div class="s"><span class="n">2</span><span>Enter <b>units used</b> (1 – 1000 kWh).</span></div>
+              <div class="s"><span class="n">3</span><span>Slide to set the <b>rebate</b> (0 – 5%).</span></div>
+              <div class="s"><span class="n">4</span><span>Tap <b>Calculate</b> to see the total and final cost.</span></div>
+              <div class="s"><span class="n">5</span><span>Tap <b>Save to my bills</b>.</span></div>
+              <div class="s" style="margin:0"><span class="n">6</span><span>Open <b>Bills</b> to view, edit or delete a bill.</span></div>
+            </div>
+          </div>
+          <div class="sec" style="margin-top:14px">Tariff rates (sen/kWh)</div>
+          <div class="tiles">
+            <div class="tile"><span class="bk" style="background:var(--b1)">B1</span><div><b>21.8</b><span>1 – 200 kWh</span></div></div>
+            <div class="tile"><span class="bk" style="background:var(--b2)">B2</span><div><b>33.4</b><span>201 – 300 kWh</span></div></div>
+            <div class="tile"><span class="bk" style="background:var(--b3)">B3</span><div><b>51.6</b><span>301 – 600 kWh</span></div></div>
+            <div class="tile"><span class="bk" style="background:var(--b4)">B4</span><div><b>54.6</b><span>601 – 1000 kWh</span></div></div>
+          </div>
+          <div class="foot">© 2026 YOUR FULL NAME · All rights reserved · v1.0</div>
+        </div>
+        <div class="homebar"></div>
+      </div>
+      <ul class="notes">
+        <li><span style="width:22px;flex:none"></span><span>The steps are <b>shorter</b> (about 6 words each) and match the numbered steps on the calculator page. The page scrolls up to fit them.</span></li>
+      </ul>
+    </div>
+
+    <div class="col">
+      <div class="cap">Variant B · Tabs <span class="wc good">≈ 40 words per tab</span></div>
+      <div class="phone">
+        <div class="status"><span>9:41</span><i>▮▮ ◔</i></div>
+        <div class="appbar"><svg class="back"><use href="#back"/></svg><div class="title">About</div></div>
+        <div class="content" style="min-height:700px">
+          <div class="mini-head">
+            <div class="avatar"><svg><use href="#person"/></svg></div>
+            <div><div style="font-size:18px;font-weight:700">YOUR FULL NAME</div><div style="font-size:13px;opacity:.9">Student ID: 20XXXXXXXX</div><div style="font-size:12px;opacity:.9;margin-top:2px">ICT602 · Mobile Technology and Development</div></div>
+          </div>
+          <div class="seg"><div class="on">App</div><div>How to use</div><div>Rates</div></div>
+          <div class="card"><p class="p">Estimate your monthly electricity bill in seconds, and keep a history of every month on your phone.</p></div>
+          <div class="card link" style="margin-top:10px"><span class="ic"><svg class="i"><use href="#link"/></svg></span>
+            <div class="u"><b>App website</b><span>github.com/your-username/ElectricCalculator</span></div>
+            <svg class="i" style="fill:var(--g)"><use href="#open"/></svg></div>
+          <div class="foot" style="margin-top:22px">© 2026 YOUR FULL NAME · All rights reserved · v1.0</div>
+        </div>
+        <div class="homebar"></div>
+      </div>
+      <ul class="notes">
+        <li><span style="width:22px;flex:none"></span><span>Only one section is shown at a time, so there is the least text on screen. The catch: the instructions and rates sit behind a tab, so it takes an extra tap to show the marker everything.</span></li>
+      </ul>
+    </div>
+
+    <div class="col">
+      <div class="cap">For comparison · current design <span class="wc bad">≈ 170 words</span></div>
+      <div class="sheet" style="font-size:14px;line-height:1.6">
+        <b>What changes in Variant A</b>
+        <ul style="padding-left:18px;margin:8px 0 0">
+          <li>The "About this app" paragraph becomes a <b>1-line tagline</b> (−30 words)</li>
+          <li>The 7 long how-to steps become <b>6 short steps</b>, folded by default (−90 words on screen)</li>
+          <li>The tariff list becomes <b>4 number tiles</b></li>
+          <li>Copyright and version go on <b>one footer line</b></li>
+          <li>The whole page fits on <b>one screen</b> with no scrolling</li>
+        </ul>
+        <p style="margin:12px 0 0"><b>Recommendation:</b> Variant A. Every required item is still visible or one tap away, and it's quick to show in the demo.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MAIN PAGE ================= -->
+  <h2>1 · Calculator (main page): three states</h2>
+  <p class="lead">The numbered timeline shows the order of use (1 Month → 2 Units → 3 Rebate → 4 Calculate → 5 Breakdown), which supports the instructions mark.</p>
+  <div class="row">
+
+    <!-- A: first launch -->
+    <div class="col">
+      <div class="cap">A · First launch (before Calculate)</div>
+      <div class="phone">
+        <div class="status"><span>9:41</span><i>▮▮ ◔</i></div>
+        <div class="appbar">
+          <div class="title">Electric Calculator</div>
+          <div class="act"><svg><use href="#history"/></svg>Bills</div>
+          <div class="act"><svg><use href="#info"/></svg>About</div>
+          <i class="pin" style="top:0;right:2px">1</i>
+        </div>
+        <div class="content">
+          <div class="hero muted">
+            <div class="lbl">Your estimate · December</div>
+            <div class="big">RM 0.00</div>
+            <div class="hint">Complete steps 1 to 4 to see your final cost.</div>
+          </div>
+          <div class="card howto" style="display:block">
+            <i class="pin">2</i>
+            <div style="display:flex;gap:10px;align-items:center">
+              <svg class="i bulb"><use href="#bulb"/></svg>
+              <div class="grow"><b>How to use</b></div>
+              <svg class="i"><use href="#less"/></svg>
+            </div>
+            <ol>
+              <li>Choose the billing month.</li>
+              <li>Enter the units used (1 – 1000 kWh).</li>
+              <li>Slide to set your rebate (0 – 5%).</li>
+              <li>Tap <b>Calculate</b>.</li>
+              <li>Check the breakdown, then <b>Save to my bills</b>.</li>
+            </ol>
+          </div>
+          <div class="steps">
+            <div class="step"><div class="dot">1</div><div class="card"><div class="h">Billing month</div>
+              <div class="select"><div><small>Month</small>December</div><svg class="i"><use href="#drop"/></svg></div></div></div>
+            <div class="step"><div class="dot todo">2</div><div class="card"><div class="h">Electricity used</div>
+              <div class="field blank"><div class="fl">Units used</div><div class="fv">e.g. 350 <span>kWh</span></div></div>
+              <div class="helper">Enter a whole number from 1 to 1000</div></div></div>
+            <div class="step"><div class="dot todo">3</div><div class="card"><div class="h">Rebate <span class="chip">0%</span></div>
+              <div class="slider"><div class="track"></div><div class="fill" style="width:0"></div><div class="thumb" style="left:0"></div></div>
+              <div class="ticks"><span>0%</span><span>1%</span><span>2%</span><span>3%</span><span>4%</span><span>5%</span></div></div></div>
+            <div class="step"><div class="dot todo">4</div><div class="btns"><div class="btn out">Reset</div><div class="btn fill"><svg><use href="#bolt"/></svg>Calculate</div></div></div>
+            <div class="step"><div class="dot todo">5</div><div class="card placeholder"><i class="pin">3</i><svg class="i" style="width:28px;height:28px;fill:var(--line);display:block;margin:0 auto 6px"><use href="#receipt"/></svg>Your bill breakdown will appear here<br>after you tap <b>Calculate</b>.</div></div>
+          </div>
+        </div>
+        <div class="homebar"></div>
+      </div>
+      <ul class="notes">
+        <li><i class="pin">1</i><span>Title bar shows the app name <b>"Electric Calculator"</b>, with labelled icon actions (Bills, About) instead of a hidden ⋮ menu. <span class="sup">Supports "Layout · title bar, icons"</span></span></li>
+        <li><i class="pin">2</i><span><b>How-to card opens by itself on first launch</b>, then stays collapsed (tap to expand). <span class="new">NEW</span> <span class="sup">Supports "Instructions"</span></span></li>
+        <li><i class="pin">3</i><span>An <b>empty state</b> explains what step 5 will show, so the page never looks broken. <span class="new">NEW</span> <span class="sup">Supports "Helpful notice"</span></span></li>
+      </ul>
+    </div>
+
+    <!-- B: validation error -->
+    <div class="col">
+      <div class="cap">B · Invalid input (1500 kWh)</div>
+      <div class="phone crop">
+        <div class="status"><span>9:41</span><i>▮▮ ◔</i></div>
+        <div class="appbar">
+          <div class="title">Electric Calculator</div>
+          <div class="act"><svg><use href="#history"/></svg>Bills</div>
+          <div class="act"><svg><use href="#info"/></svg>About</div>
+        </div>
+        <div class="content">
+          <div class="hero muted">
+            <div class="lbl">Your estimate · November</div>
+            <div class="big">RM 0.00</div>
+            <div class="hint">Fix the highlighted field, then tap Calculate.</div>
+          </div>
+          <div class="card howto"><svg class="i bulb"><use href="#bulb"/></svg><div class="grow"><b>How to use:</b> follow steps 1 to 5 below.</div><svg class="i"><use href="#more"/></svg></div>
+          <div class="steps">
+            <div class="step"><div class="dot">1</div><div class="card"><div class="h">Billing month</div>
+              <div class="select"><div><small>Month</small>November</div><svg class="i"><use href="#drop"/></svg></div></div></div>
+            <div class="step"><div class="dot" style="background:var(--err)">2</div><div class="card" style="border-color:#F0C9C6"><div class="h">Electricity used</div>
+              <div class="field err"><i class="pin">4</i><div class="fl">Units used</div><div class="fv">1500 <svg class="erricon"><use href="#err"/></svg></div></div>
+              <div class="errtxt">Units must be between 1 and 1000 kWh</div></div></div>
+            <div class="step"><div class="dot">3</div><div class="card"><div class="h">Rebate <span class="chip">2.5%</span></div>
+              <div class="slider"><div class="track"></div><div class="fill" style="width:50%"></div><div class="thumb" style="left:50%"></div></div>
+              <div class="ticks"><span>0%</span><span>1%</span><span>2%</span><span>3%</span><span>4%</span><span>5%</span></div></div></div>
+            <div class="step"><div class="dot">4</div><div class="btns"><div class="btn out">Reset</div><div class="btn fill"><svg><use href="#bolt"/></svg>Calculate</div></div></div>
+          </div>
+        </div>
+      </div>
+      <ul class="notes">
+        <li><i class="pin">4</i><span><b>Error in red under the field</b> (already works), plus the step dot turns red and the field <b>shakes briefly</b> when Calculate is tapped. <span class="new">NEW</span> <span class="sup">Supports "Error messages"</span></span></li>
+        <li><span style="width:22px;flex:none"></span><span>Other messages already in the app: "Please enter the electricity units used" and "Please enter a whole number". The keyboard only shows digits (<code>inputType=number</code>).</span></li>
+      </ul>
+    </div>
+
+    <!-- C: result -->
+    <div class="col">
+      <div class="cap">C · After Calculate (whole page scrolled)</div>
+      <div class="phone">
+        <div class="status"><span>9:41</span><i>▮▮ ◔</i></div>
+        <div class="appbar">
+          <div class="title">Electric Calculator</div>
+          <div class="act"><svg><use href="#history"/></svg>Bills</div>
+          <div class="act"><svg><use href="#info"/></svg>About</div>
+        </div>
+        <div class="content">
+          <div class="hero"><i class="pin" style="top:10px;right:10px">5</i>
+            <div class="lbl">Final cost · November</div>
+            <div class="big">RM 155.01</div>
+            <div class="sub"><div><small>Total charges</small><b>RM 163.17</b></div><div><small>Rebate 5%</small><b>– RM 8.16</b></div></div>
+          </div>
+          <div class="card howto"><svg class="i bulb"><use href="#bulb"/></svg><div class="grow"><b>How to use:</b> follow steps 1 to 5 below.</div><svg class="i"><use href="#more"/></svg></div>
+          <div class="steps">
+            <div class="step"><div class="dot">1</div><div class="card"><div class="h">Billing month</div>
+              <div class="select"><div><small>Month</small>November</div><svg class="i"><use href="#drop"/></svg></div></div></div>
+            <div class="step"><div class="dot">2</div><div class="card"><div class="h">Electricity used</div>
+              <div class="field"><div class="fl">Units used</div><div class="fv">467 <span>kWh</span></div></div>
+              <div class="helper">Enter a whole number from 1 to 1000</div>
+              <div class="notice"><i class="pin">6</i><svg class="i"><use href="#info"/></svg><span>Units 301–600 are charged at 51.6 sen/kWh.</span></div></div></div>
+            <div class="step"><div class="dot">3</div><div class="card"><div class="h">Rebate <span class="chip">5%</span></div>
+              <div class="slider"><i class="pin" style="top:-4px;right:auto;left:40%">7</i><div class="track"></div><div class="fill" style="width:100%"></div><div class="thumb" style="left:100%"></div></div>
+              <div class="ticks"><span>0%</span><span>1%</span><span>2%</span><span>3%</span><span>4%</span><span>5%</span></div></div></div>
+            <div class="step"><div class="dot">4</div><div class="btns"><div class="btn out">Reset</div><div class="btn fill"><svg><use href="#bolt"/></svg>Calculate</div></div></div>
+            <div class="step"><div class="dot">5</div><div class="card"><div class="h">Bill breakdown</div>
+              <div class="brow"><span class="bk" style="background:var(--b1)">B1</span><div class="t">1–200 kWh<small>200 × 21.8 sen</small></div><span class="amt">RM 43.60</span></div>
+              <div class="brow"><span class="bk" style="background:var(--b2)">B2</span><div class="t">201–300 kWh<small>100 × 33.4 sen</small></div><span class="amt">RM 33.40</span></div>
+              <div class="brow"><span class="bk" style="background:var(--b3)">B3</span><div class="t">301–600 kWh<small>167 × 51.6 sen</small></div><span class="amt">RM 86.17</span></div>
+              <div class="kv" style="margin-top:12px"><span>Total charges</span><span>RM 163.17</span></div>
+              <div class="kv"><span>Rebate (5%)</span><span>– RM 8.16</span></div>
+              <div class="final"><span>Final cost</span><span>RM 155.01</span></div>
+              <div class="tip"><i class="pin">8</i><svg class="i"><use href="#eco"/></svg><span>Tip: staying at or under 300 kWh keeps every unit at 33.4 sen or less.</span></div>
+              <div class="btn fill full"><svg><use href="#save"/></svg>Save to my bills</div></div></div>
+          </div>
+        </div>
+        <div class="homebar"></div>
+      </div>
+      <ul class="notes">
+        <li><i class="pin">5</i><span><b>Both outputs at the top</b>, formatted <b>RM x.xx</b> (Total charges + Final cost), with a <b>count-up animation</b> when the value changes (optional). <span class="sup">Supports "Input and Output · formatted"</span></span></li>
+        <li><i class="pin">6</i><span><b>Current-block notice</b>: a live hint as you type that says which tariff block your usage reaches. <span class="new">NEW</span> <span class="sup">Supports "Helpful notice"</span></span></li>
+        <li><i class="pin">7</i><span>The rebate is a <b>slider</b> with labelled ticks and a live % chip (already a slider; restyled). Optional light <b>haptic tick</b> at each 0.5% step. <span class="sup">Supports "Input · slider"</span></span></li>
+        <li><i class="pin">8</i><span>An <b>energy-saving tip</b> shown as an extra notice, part of the T direction. <span class="new">NEW</span> <span class="sup">Supports "Helpful notice"</span></span></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ================= DATABASE SCREENS ================= -->
+  <h2>2 · Saved bills → Detail → Edit / Delete</h2>
+  <p class="lead">These cover the top Database band: everything is stored, the list shows <b>month and final cost only</b>, and tapping a row opens a detail page where you can edit or delete the bill.</p>
+  <div class="row">
+
+    <div class="col">
+      <div class="cap">Saved Bills (list page)</div>
+      <div class="phone">
+        <div class="status"><span>9:41</span><i>▮▮ ◔</i></div>
+        <div class="appbar"><svg class="back"><use href="#back"/></svg><div class="title">Saved Bills</div></div>
+        <div class="content" style="min-height:640px">
+          <div class="hinttxt">Tap a bill to view details, edit or delete it.</div>
+          <div class="lrow"><i class="pin">9</i><div class="leaf">JAN</div><div class="m">January</div><div class="c">RM 31.07</div><svg><use href="#chev"/></svg></div>
+          <div class="lrow"><div class="leaf">FEB</div><div class="m">February</div><div class="c">RM 163.17</div><svg><use href="#chev"/></svg></div>
+          <div class="lrow"><div class="leaf">NOV</div><div class="m">November</div><div class="c">RM 155.01</div><svg><use href="#chev"/></svg></div>
+          <div class="lrow"><div class="leaf">DEC</div><div class="m">December</div><div class="c">RM 201.35</div><svg><use href="#chev"/></svg></div>
+        </div>
+        <div class="homebar"></div>
+      </div>
+      <ul class="notes">
+        <li><i class="pin">9</i><span>Rows show <b>month and final cost only</b>, as the brief requires, sorted Jan → Dec. The leaf-shaped badge and chevron make each row look tappable. <span class="sup">Supports "Database · List View"</span></span></li>
+      </ul>
+    </div>
+
+    <div class="col">
+      <div class="cap">Saved Bills: nothing saved yet</div>
+      <div class="phone">
+        <div class="status"><span>9:41</span><i>▮▮ ◔</i></div>
+        <div class="appbar"><svg class="back"><use href="#back"/></svg><div class="title">Saved Bills</div></div>
+        <div class="content" style="min-height:640px">
+          <div class="empty" style="position:relative"><i class="pin" style="right:60px;top:56px">10</i>
+            <div class="em"><svg><use href="#eco"/></svg></div>
+            <b>No bills saved yet</b>
+            Calculate a bill on the main page and tap <b style="display:inline;font-size:inherit;color:var(--g)">Save to my bills</b>. It will appear here.
+            <div class="btn tonal" style="margin:22px auto 0;width:220px"><svg><use href="#bolt"/></svg>Go to calculator</div>
+          </div>
+        </div>
+        <div class="homebar"></div>
+      </div>
+      <ul class="notes">
+        <li><i class="pin">10</i><span>A <b>friendly empty state</b> with a shortcut back to the calculator (currently plain text). <span class="sup">Supports "Instructions / notice"</span></span></li>
+      </ul>
+    </div>
+
+    <div class="col">
+      <div class="cap">Bill Details (new page)</div>
+      <div class="phone">
+        <div class="status"><span>9:41</span><i>▮▮ ◔</i></div>
+        <div class="appbar"><svg class="back"><use href="#back"/></svg><div class="title">Bill Details</div></div>
+        <div class="content" style="min-height:640px">
+          <div class="hero">
+            <div class="lbl">Final cost · November</div>
+            <div class="big">RM 155.01</div>
+            <div class="sub"><div><small>Total charges</small><b>RM 163.17</b></div><div><small>Rebate 5%</small><b>– RM 8.16</b></div></div>
+          </div>
+          <div class="card" style="margin-top:12px;padding:4px 16px"><i class="pin">11</i>
+            <div class="dl"><span class="ic"><svg class="i"><use href="#cal"/></svg></span><span class="k">Month</span><span class="v">November</span></div>
+            <div class="dl"><span class="ic"><svg class="i"><use href="#bolt"/></svg></span><span class="k">Units used</span><span class="v">467 kWh</span></div>
+            <div class="dl"><span class="ic"><svg class="i"><use href="#receipt"/></svg></span><span class="k">Total charges</span><span class="v">RM 163.17</span></div>
+            <div class="dl"><span class="ic"><svg class="i"><use href="#pct"/></svg></span><span class="k">Rebate</span><span class="v">5% (– RM 8.16)</span></div>
+            <div class="dl fin"><span class="ic"><svg class="i"><use href="#wallet"/></svg></span><span class="k">Final cost</span><span class="v">RM 155.01</span></div>
+          </div>
+          <div class="btns" style="margin-top:16px"><i class="pin">12</i>
+            <div class="btn danger"><svg><use href="#del"/></svg>Delete</div>
+            <div class="btn fill"><svg><use href="#edit"/></svg>Edit</div>
+          </div>
+        </div>
+        <div class="homebar"></div>
+      </div>
+      <ul class="notes">
+        <li><i class="pin">11</i><span>All five fields the brief asks for (<b>month, unit, total charges, rebate, final cost</b>) in an icon list, so they are easy to point at in the demo video. <span class="sup">Supports "Database · view detail"</span></span></li>
+        <li><i class="pin">12</i><span>Delete is outlined in red and Edit is the main green button, so the destructive action is clearly different. <span class="sup">Supports "Good design"</span></span></li>
+      </ul>
+    </div>
+
+    <div class="col">
+      <div class="cap">Edit Bill</div>
+      <div class="phone">
+        <div class="status"><span>9:41</span><i>▮▮ ◔</i></div>
+        <div class="appbar"><svg class="back"><use href="#back"/></svg><div class="title">Edit Bill</div></div>
+        <div class="content" style="min-height:640px">
+          <div class="notice" style="margin-bottom:12px"><svg class="i"><use href="#info"/></svg><span>Change any value below. Charges are recalculated before saving.</span></div>
+          <div class="steps">
+            <div class="step"><div class="dot">1</div><div class="card"><div class="h">Billing month</div>
+              <div class="select"><div><small>Month</small>November</div><svg class="i"><use href="#drop"/></svg></div></div></div>
+            <div class="step"><div class="dot">2</div><div class="card"><div class="h">Electricity used</div>
+              <div class="field"><div class="fl">Units used</div><div class="fv">480 <span>kWh</span></div></div>
+              <div class="helper">Enter a whole number from 1 to 1000</div></div></div>
+            <div class="step"><div class="dot">3</div><div class="card"><div class="h">Rebate <span class="chip">5%</span></div>
+              <div class="slider"><div class="track"></div><div class="fill" style="width:100%"></div><div class="thumb" style="left:100%"></div></div>
+              <div class="ticks"><span>0%</span><span>1%</span><span>2%</span><span>3%</span><span>4%</span><span>5%</span></div></div></div>
+          </div>
+          <div class="card" style="background:var(--gl);border-color:var(--line)"><i class="pin">13</i>
+            <div class="kv" style="margin:0"><span>New final cost</span><b style="color:var(--g);font-size:18px">RM 161.39</b></div>
+            <div class="kv" style="margin:2px 0 0;color:var(--mut);font-size:13px"><span>Previously</span><span>RM 155.01</span></div>
+          </div>
+          <div class="btns" style="margin-top:14px"><div class="btn out">Cancel</div><div class="btn fill"><svg><use href="#save"/></svg>Update bill</div></div>
+        </div>
+        <div class="homebar"></div>
+      </div>
+      <ul class="notes">
+        <li><i class="pin">13</i><span><b>Live preview</b> of the new final cost next to the old one, so you can see the edit before saving. <span class="new">NEW</span> <span class="sup">Supports "Output" + "Good design"</span></span></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ================= ABOUT + NOTICES + BRAND ================= -->
+  <h2>3 · About page, notices and dialogs, brand</h2>
+  <div class="row">
+
+    <div class="col">
+      <div class="cap">About (all required details + clickable URL)</div>
+      <div class="phone">
+        <div class="status"><span>9:41</span><i>▮▮ ◔</i></div>
+        <div class="appbar"><svg class="back"><use href="#back"/></svg><div class="title">About</div></div>
+        <div class="content">
+          <div class="profile"><i class="pin" style="top:10px;right:10px">14</i>
+            <div class="avatar"><svg><use href="#person"/></svg></div>
+            <div class="nm">YOUR FULL NAME</div>
+            <div class="sid">Student ID: 20XXXXXXXX</div>
+            <div class="course">ICT602 · Mobile Technology and Development</div>
+          </div>
+          <div class="sec">About this app</div>
+          <div class="card"><p class="p">Estimates your monthly electricity bill using block tariff rates, applies your rebate, and keeps a history of your bills on this device.</p></div>
+          <div class="sec">Website</div>
+          <div class="card link"><i class="pin">15</i>
+            <span class="ic"><svg class="i"><use href="#link"/></svg></span>
+            <div class="u"><b>Open app website</b><span>github.com/your-username/ElectricCalculator</span></div>
+            <svg class="i" style="fill:var(--g)"><use href="#open"/></svg>
+          </div>
+          <div class="sec">How to use the app</div>
+          <div class="card mini"><i class="pin">16</i>
+            <div class="s"><span class="n">1</span><span>Choose the billing month.</span></div>
+            <div class="s"><span class="n">2</span><span>Enter units used (1 – 1000 kWh).</span></div>
+            <div class="s"><span class="n">3</span><span>Slide to set the rebate (0 – 5%).</span></div>
+            <div class="s"><span class="n">4</span><span>Tap <b>Calculate</b>. The total charges and final cost appear on the same page.</span></div>
+            <div class="s"><span class="n">5</span><span>Tap <b>Save to my bills</b>.</span></div>
+            <div class="s"><span class="n">6</span><span>Open <b>Bills</b> (top right) to see saved months.</span></div>
+            <div class="s" style="margin:0"><span class="n">7</span><span>Tap a bill to view, <b>Edit</b> or <b>Delete</b> it.</span></div>
+          </div>
+          <div class="sec">Tariff rates</div>
+          <div class="card rates">
+            <div class="brow"><span class="bk" style="background:var(--b1)">B1</span><div class="t">1 – 200 kWh</div><span class="amt">21.8 sen</span></div>
+            <div class="brow"><span class="bk" style="background:var(--b2)">B2</span><div class="t">201 – 300 kWh</div><span class="amt">33.4 sen</span></div>
+            <div class="brow"><span class="bk" style="background:var(--b3)">B3</span><div class="t">301 – 600 kWh</div><span class="amt">51.6 sen</span></div>
+            <div class="brow"><span class="bk" style="background:var(--b4)">B4</span><div class="t">601 – 1000 kWh</div><span class="amt">54.6 sen</span></div>
+          </div>
+          <div class="foot">© 2026 YOUR FULL NAME. All rights reserved.<br>Version 1.0</div>
+        </div>
+        <div class="homebar"></div>
+      </div>
+      <ul class="notes">
+        <li><i class="pin">14</i><span>A profile header with <b>your photo, full name, student ID, course code and name</b>. <b>You need to supply these</b> (they are placeholders now). <span class="sup">Supports "About page"</span></span></li>
+        <li><i class="pin">15</i><span>The <b>clickable URL</b> is a full-width tappable card with an open-in-browser icon, which is easy to show in the video. <span class="sup">Supports "About · clickable URL"</span></span></li>
+        <li><i class="pin">16</i><span>Detailed <b>how-to steps</b> laid out in the same numbered timeline as the main page. The <b>copyright</b> line and version are in the footer. <span class="sup">Supports "About · instructions"</span></span></li>
+      </ul>
+    </div>
+
+    <div class="col">
+      <div class="cap">Notices and dialogs (restyled)</div>
+      <div class="sheet">
+        <div class="snack"><span>Bill for November saved</span><b>VIEW</b></div>
+        <div class="snack"><span>Bill updated</span><b>OK</b></div>
+        <div class="snack" style="position:relative"><i class="pin">17</i><span>Bill deleted</span><b>UNDO</b></div>
+        <div class="dialog"><i class="pin">18</i>
+          <div class="dt">November already saved</div>
+          <div class="dm">A bill for November already exists. Do you want to replace it or keep both?</div>
+          <div class="da"><span class="ghost">Cancel</span><span>Keep both</span><span>Replace</span></div>
+        </div>
+        <div class="dialog">
+          <div class="dt">Delete bill?</div>
+          <div class="dm">The bill for November will be permanently deleted.</div>
+          <div class="da"><span class="ghost">Cancel</span><span class="red">Delete</span></div>
+        </div>
+      </div>
+      <ul class="notes">
+        <li><i class="pin">17</i><span>Snackbars confirm every database action. <b>Undo after delete</b> is new; the snackbar on the History list lets you restore the bill. <span class="new">NEW</span> <span class="sup">Supports "Notices"</span></span></li>
+        <li><i class="pin">18</i><span>The duplicate-month and delete-confirm dialogs already exist; they get the green theme and rounded M3 shape. <span class="sup">Supports "Good design"</span></span></li>
+      </ul>
+
+      <div class="cap" style="margin-top:28px">Design tokens (Option T)</div>
+      <div class="swatches">
+        <div class="sw"><div style="background:#2D7D50"></div>Primary<br>#2D7D50</div>
+        <div class="sw"><div style="background:#1F5E3B"></div>Primary dark<br>#1F5E3B</div>
+        <div class="sw"><div style="background:#4CA36E"></div>Leaf accent<br>#4CA36E</div>
+        <div class="sw"><div style="background:#E3F1E6"></div>Container<br>#E3F1E6</div>
+        <div class="sw"><div style="background:#F1F6F1"></div>Background<br>#F1F6F1</div>
+        <div class="sw"><div style="background:#BFDDC5"></div>Timeline / outline<br>#BFDDC5</div>
+        <div class="sw"><div style="background:#B3261E"></div>Error<br>#B3261E</div>
+        <div class="sw"><div style="background:linear-gradient(90deg,#1E7F3A 25%,#9A5B00 25% 50%,#C0410C 50% 75%,#A61B1B 75%)"></div>Blocks B1–B4</div>
+      </div>
+      <p class="p" style="font-size:12.5px;color:#555;margin-top:10px">Always light mode (no dark theme, no dynamic colour), as the brief asks for the recording. White on #2D7D50 has a contrast ratio of about 5:1, which passes WCAG AA.</p>
+    </div>
+
+    <div class="col">
+      <div class="cap">Launcher icon “T · Eco” + splash screen</div>
+      <div class="icons"><i class="pin" style="position:relative;top:0;right:0;margin-right:-14px;align-self:flex-start">19</i>
+        <div><div class="lic"><svg><use href="#bolt"/></svg></div><div class="iclbl">Adaptive (squircle)</div></div>
+        <div><div class="lic round"><svg><use href="#bolt"/></svg></div><div class="iclbl">Round</div></div>
+        <div><div class="lic sm"><svg><use href="#bolt"/></svg></div><div class="iclbl">48 dp</div></div>
+      </div>
+      <div class="phone" style="margin-top:22px">
+        <div class="splash"><i class="pin" style="top:20px;right:20px">20</i>
+          <div class="lic"><svg><use href="#bolt"/></svg></div>
+          <div class="sn">Electric Calculator</div>
+          <div class="sf">ICT602 · Mobile Technology</div>
+        </div>
+      </div>
+      <ul class="notes">
+        <li><i class="pin">19</i><span>A <b>custom launcher icon</b> (T · Eco from your board): a green squircle with a leaf-arc and a bolt. It replaces the default Android icon and all old <code>.webp</code> mipmaps. <span class="new">NEW</span> <span class="sup">Supports "Layout · icons"</span></span></li>
+        <li><i class="pin">20</i><span><b>Branded splash screen</b> (Android 12 SplashScreen API, backward-compatible) for a polished opening shot in the demo video. <span class="new">NEW</span> <span class="sup">Supports "Layout"</span></span></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ================= RUBRIC PLAN ================= -->
+  <h2>4 · Rubric plan: where the marks come from</h2>
+  <table>
+    <tr><th>Rubric criterion</th><th>Current app (after phase 1)</th><th>With Option T + recommendations</th><th>Expected band</th></tr>
+    <tr><td>1 · Input and Output</td>
+      <td>All 3 inputs (Spinner, number field, slider) and both outputs in plain text as RM x.xx.</td>
+      <td>Month dropdown, kWh field with unit suffix, labelled rebate <b>slider</b>, and both outputs in a large hero card plus a breakdown. Pins 5–7.</td>
+      <td><span class="lvl mid">≈ 3–4 now</span> → <span class="lvl hi">4 / top</span></td></tr>
+    <tr><td>2 · Database</td>
+      <td>SQLite stores all inputs and outputs. List, detail page, edit and delete all work.</td>
+      <td>Restyled list (month + final cost only), detail icon list, edit preview, delete confirm + <b>Undo</b>. Pins 9–13, 17.</td>
+      <td><span class="lvl hi">4 now</span> → <span class="lvl hi">4, polished</span></td></tr>
+    <tr><td>3 · Layout (themes, title bar, icons)</td>
+      <td>Default Material purple, default Android launcher icon, title "ElectricCalculator", text-only menu.</td>
+      <td><b>Green Eco theme</b> (custom colours), title <b>"Electric Calculator"</b> with labelled icon actions, <b>custom launcher icon</b>, section icons, splash. Pins 1, 19, 20.</td>
+      <td><span class="lvl lo">≈ 1 now</span> → <span class="lvl hi">4 / top</span></td></tr>
+    <tr><td>4 · About page + clickable URL</td>
+      <td>All fields present, but as placeholders in plain text; the URL is clickable.</td>
+      <td>Profile header, website card, how-to timeline, tariff table, copyright and version. <b>You must fill in your real details, photo and GitHub URL.</b> Pins 14–16.</td>
+      <td><span class="lvl mid">≈ 3 now</span> → <span class="lvl hi">4 / top</span></td></tr>
+    <tr><td>5 · Good design practice</td>
+      <td>Inline errors, helper text, instructions text, toasts and snackbars.</td>
+      <td>Stepper teaches the flow, how-to card opens on first launch, <b>current-block notice</b>, <b>shake on error</b>, saving tip, empty states, themed dialogs. Pins 2–4, 6, 8, 10.</td>
+      <td><span class="lvl mid">≈ 3–4 now</span> → <span class="lvl hi">4 / top</span></td></tr>
+  </table>
+
+  <div class="recs">
+    <div class="rec">
+      <h3><span class="dotc" style="background:var(--g)"></span>Recommended (biggest mark impact)</h3>
+      <ul>
+        <li>Option T theme colours, always in light mode</li>
+        <li>Custom launcher icon (T · Eco), replacing the default</li>
+        <li>App name “Electric Calculator” in the title bar, with Bills and About icons</li>
+        <li>Numbered stepper + how-to card (opens on first launch)</li>
+        <li>Current-block notice + saving tip</li>
+        <li>Shake on error + red step dot</li>
+        <li>Detail page icon list; delete confirm + Undo snackbar</li>
+        <li>Empty states (main step 5, Saved Bills)</li>
+        <li>About page redesign (and <b>your real details</b>)</li>
+      </ul>
+    </div>
+    <div class="rec">
+      <h3><span class="dotc" style="background:#E0A800"></span>Nice to have (polish for the video)</h3>
+      <ul>
+        <li>Branded splash screen</li>
+        <li>Count-up animation on the final cost</li>
+        <li>Live preview on the Edit page</li>
+        <li>Haptic tick on the rebate slider</li>
+        <li>List → detail transition animation</li>
+      </ul>
+    </div>
+    <div class="rec">
+      <h3><span class="dotc" style="background:#bbb"></span>Skip (no extra marks, adds clutter)</h3>
+      <ul>
+        <li>Tariff staircase chart: repeats the breakdown</li>
+        <li>Block indicator lights: same information again</li>
+        <li>Month chips (option C): the dropdown already fits T</li>
+      </ul>
+      <h3 style="margin-top:14px"><span class="dotc" style="background:var(--pin)"></span>Demo video checklist</h3>
+      <ul>
+        <li>Show an invalid input → error message</li>
+        <li>Calculate → both outputs → Save → snackbar</li>
+        <li>Save the same month again → Replace dialog</li>
+        <li>History → Detail → Edit → Delete → Undo</li>
+        <li>About → tap the URL to open GitHub</li>
+      </ul>
+    </div>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,26 @@
+*.iml
+.gradle
+/local.properties
+/.idea/caches
+/.idea/libraries
+/.idea/modules.xml
+/.idea/workspace.xml
+/.idea/navEditor.xml
+/.idea/assetWizardSettings.xml
+.DS_Store
+/build
+/captures
+.externalNativeBuild
+.cxx
+local.properties
+
+# Signing keys and passwords must never be committed
+*.jks
+*.keystore
+keystore.properties
+
+# Release outputs (upload the signed APK as a GitHub Release instead)
+/app/release/
+*.apk
+*.aab
+*.log

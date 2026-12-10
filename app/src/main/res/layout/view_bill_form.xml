@@ -1,0 +1,217 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Steps 1-3 of the Eco stepper (Month, Units, Rebate). Shared by MainActivity and EditBillActivity;
+     bound by BillFormController. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+
+    <!-- ===== Step 1 · Billing month ===== -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal">
+
+        <com.example.electriccalculator.ui.StepIndicator
+            android:id="@+id/step_1"
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            app:showTopLine="false"
+            app:stepNumber="1" />
+
+        <com.google.android.material.card.MaterialCardView
+            style="@style/Widget.Eco.Card"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="12dp"
+            android:layout_marginBottom="12dp"
+            android:layout_weight="1">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="10dp"
+                    android:text="@string/step_month"
+                    android:textAppearance="@style/TextAppearance.Eco.CardTitle" />
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/til_month"
+                    style="@style/Widget.Material3.TextInputLayout.OutlinedBox.ExposedDropdownMenu"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="@string/hint_month"
+                    app:boxCornerRadiusBottomEnd="12dp"
+                    app:boxCornerRadiusBottomStart="12dp"
+                    app:boxCornerRadiusTopEnd="12dp"
+                    app:boxCornerRadiusTopStart="12dp"
+                    app:boxStrokeColor="@color/eco_primary">
+
+                    <com.google.android.material.textfield.MaterialAutoCompleteTextView
+                        android:id="@+id/actv_month"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:inputType="none"
+                        android:textSize="18sp"
+                        android:textStyle="bold"
+                        app:simpleItems="@array/months" />
+                </com.google.android.material.textfield.TextInputLayout>
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+    </LinearLayout>
+
+    <!-- ===== Step 2 · Electricity used ===== -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal">
+
+        <com.example.electriccalculator.ui.StepIndicator
+            android:id="@+id/step_2"
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            app:stepNumber="2" />
+
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/card_units"
+            style="@style/Widget.Eco.Card"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="12dp"
+            android:layout_marginBottom="12dp"
+            android:layout_weight="1">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="10dp"
+                    android:text="@string/step_units"
+                    android:textAppearance="@style/TextAppearance.Eco.CardTitle" />
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/til_units"
+                    style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="@string/hint_units"
+                    app:boxCornerRadiusBottomEnd="12dp"
+                    app:boxCornerRadiusBottomStart="12dp"
+                    app:boxCornerRadiusTopEnd="12dp"
+                    app:boxCornerRadiusTopStart="12dp"
+                    app:boxStrokeColor="@color/eco_primary"
+                    app:boxStrokeWidthFocused="2dp"
+                    app:errorIconDrawable="@drawable/ic_error"
+                    app:helperText="@string/helper_units"
+                    app:helperTextEnabled="true"
+                    app:placeholderText="@string/hint_units_placeholder"
+                    app:suffixText="@string/suffix_kwh">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/et_units"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:imeOptions="actionDone"
+                        android:inputType="number"
+                        android:maxLength="4"
+                        android:textSize="20sp"
+                        android:textStyle="bold" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <!-- Live current-block notice -->
+                <TextView
+                    android:id="@+id/tv_block_notice"
+                    style="@style/Widget.Eco.Notice"
+                    android:layout_marginTop="8dp"
+                    android:visibility="gone"
+                    app:drawableStartCompat="@drawable/ic_info"
+                    tools:text="Units 301–600 are charged at 51.6 sen/kWh."
+                    tools:visibility="visible" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+    </LinearLayout>
+
+    <!-- ===== Step 3 · Rebate (slider) ===== -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal">
+
+        <com.example.electriccalculator.ui.StepIndicator
+            android:id="@+id/step_3"
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            app:stepNumber="3" />
+
+        <com.google.android.material.card.MaterialCardView
+            style="@style/Widget.Eco.Card"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="12dp"
+            android:layout_marginBottom="12dp"
+            android:layout_weight="1">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="@string/step_rebate"
+                        android:textAppearance="@style/TextAppearance.Eco.CardTitle" />
+
+                    <TextView
+                        android:id="@+id/tv_rebate_value"
+                        style="@style/Widget.Eco.ValueChip"
+                        tools:text="5%" />
+                </LinearLayout>
+
+                <com.google.android.material.slider.Slider
+                    android:id="@+id/slider_rebate"
+                    style="@style/Widget.Eco.Slider"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:contentDescription="@string/rebate_slider_desc"
+                    android:stepSize="0.5"
+                    android:value="0"
+                    android:valueFrom="0"
+                    android:valueTo="5" />
+
+                <!-- 0%..5% labels, lined up with the slider ticks by BillFormController -->
+                <FrameLayout
+                    android:id="@+id/rebate_ticks"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:importantForAccessibility="noHideDescendants">
+
+                    <TextView android:id="@+id/tick_0" style="@style/TextAppearance.Eco.Muted" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/rebate_tick_0" />
+                    <TextView android:id="@+id/tick_1" style="@style/TextAppearance.Eco.Muted" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/rebate_tick_1" />
+                    <TextView android:id="@+id/tick_2" style="@style/TextAppearance.Eco.Muted" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/rebate_tick_2" />
+                    <TextView android:id="@+id/tick_3" style="@style/TextAppearance.Eco.Muted" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/rebate_tick_3" />
+                    <TextView android:id="@+id/tick_4" style="@style/TextAppearance.Eco.Muted" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/rebate_tick_4" />
+                    <TextView android:id="@+id/tick_5" style="@style/TextAppearance.Eco.Muted" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/rebate_tick_5" />
+                </FrameLayout>
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+    </LinearLayout>
+</LinearLayout>
