@@ -47,8 +47,10 @@ public class AboutActivity extends ChildActivity {
         // Website: shown without "https://", underlined, whole card is the tap target.
         String url = getString(R.string.about_website_url);
         String shown = url.replaceFirst("^https?://", "");
-        SpannableString underlined = new SpannableString(shown);
-        underlined.setSpan(new UnderlineSpan(), 0, shown.length(), 0);
+        // Zero-width spaces after each "/" let a long URL wrap at a slash instead of mid-word.
+        String wrappable = shown.replace("/", "/​");
+        SpannableString underlined = new SpannableString(wrappable);
+        underlined.setSpan(new UnderlineSpan(), 0, wrappable.length(), 0);
         ((TextView) findViewById(R.id.tv_website)).setText(underlined);
         View website = findViewById(R.id.card_website);
         website.setContentDescription(getString(R.string.about_website_desc, shown));

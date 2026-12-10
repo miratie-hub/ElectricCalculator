@@ -2,7 +2,7 @@
 
 An Android app that estimates a monthly electricity bill using block tariff rates, applies a rebate, and keeps a history of saved bills.
 
-Built for **ICT602 – Mobile Technology and Development** (individual assignment).
+Built for **ICT602 – Mobile Technology and Development** (individual assignment) by **Nur Amirah Izzati Binti Mohd Said** (2021439618).
 
 <p>
   <img src="docs/screenshots/main.png" width="200" alt="Main page" />

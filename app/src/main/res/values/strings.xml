@@ -135,10 +135,10 @@
     <string name="btn_cancel">Cancel</string>
     <string name="btn_update">Update bill</string>
 
-    <!-- About page. TODO: replace the placeholder student details below with your own. -->
+    <!-- About page. TODO: replace @drawable/ic_student_placeholder (activity_about.xml) with the student photo. -->
     <string name="about_student_photo_desc">Student photo</string>
-    <string name="about_student_name">YOUR FULL NAME</string>
-    <string name="about_student_id">Student ID: 20XXXXXXXX</string>
+    <string name="about_student_name" translatable="false">Nur Amirah Izzati Binti Mohd Said</string>
+    <string name="about_student_id">Student ID: 2021439618</string>
     <string name="about_course">ICT602 · Mobile Technology and Development</string>
     <string name="about_tagline">Estimate your monthly electricity bill in seconds.</string>
     <string name="about_website_label">App website</string>
@@ -158,5 +158,5 @@
     <string name="about_rate_value">%1$s sen</string>
     <string name="about_website_desc">Open the app website %1$s</string>
     <string name="about_howto_toggle_desc">How to use. Tap to show or hide the steps.</string>
-    <string name="about_footer">© 2026 %1$s · All rights reserved · v%2$s</string>
+    <string name="about_footer">© 2026 %1$s\nAll rights reserved · Version %2$s</string>
 </resources>
