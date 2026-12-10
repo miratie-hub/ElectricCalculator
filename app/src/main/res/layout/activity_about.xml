@@ -56,7 +56,6 @@
                     android:paddingEnd="20dp"
                     android:paddingBottom="20dp">
 
-                    <!-- TODO: replace @drawable/ic_student_placeholder with your photo -->
                     <com.google.android.material.imageview.ShapeableImageView
                         android:id="@+id/iv_photo"
                         android:layout_width="96dp"
@@ -65,7 +64,7 @@
                         android:contentDescription="@string/about_student_photo_desc"
                         android:padding="2dp"
                         android:scaleType="centerCrop"
-                        android:src="@drawable/ic_student_placeholder"
+                        android:src="@drawable/student_photo"
                         app:shapeAppearanceOverlay="@style/ShapeAppearance.Eco.Circle"
                         app:strokeColor="@color/white"
                         app:strokeWidth="4dp" />

@@ -13,6 +13,7 @@ Built for **ICT602 – Mobile Technology and Development** (individual assignmen
   <img src="docs/screenshots/saved-bills.png" width="200" alt="Saved bills" />
   <img src="docs/screenshots/detail.png" width="200" alt="Bill details" />
   <img src="docs/screenshots/edit.png" width="200" alt="Edit bill" />
+  <img src="docs/screenshots/about.png" width="200" alt="About page" />
 </p>
 
 ## Features

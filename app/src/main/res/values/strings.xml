@@ -135,7 +135,7 @@
     <string name="btn_cancel">Cancel</string>
     <string name="btn_update">Update bill</string>
 
-    <!-- About page. TODO: replace @drawable/ic_student_placeholder (activity_about.xml) with the student photo. -->
+    <!-- About page -->
     <string name="about_student_photo_desc">Student photo</string>
     <string name="about_student_name" translatable="false">Nur Amirah Izzati Binti Mohd Said</string>
     <string name="about_student_id">Student ID: 2021439618</string>
