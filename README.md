@@ -16,6 +16,11 @@ Built for **ICT602 – Mobile Technology and Development** (individual assignmen
   <img src="docs/screenshots/about.png" width="200" alt="About page" />
 </p>
 
+## Download and demo
+
+- **APK:** [Latest release](https://github.com/miratie-hub/ElectricCalculator/releases/latest) – download `ElectricCalculator-v1.0.apk` and open it on an Android 7.0+ phone.
+- **Demo video:** YouTube link coming soon.
+
 ## Features
 
 - **Inputs:** month (dropdown), electricity used in kWh (1 – 1000), rebate (0 – 5% slider).
