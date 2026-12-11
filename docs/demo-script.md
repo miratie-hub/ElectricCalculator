@@ -13,7 +13,7 @@ Read the **Say** lines while doing the **Do** steps. Record the emulator (Androi
 **Say:** "The app has a custom icon, splash screen and green eco theme. The title bar shows the app name, with shortcuts to saved Bills and the About page. The page is laid out as numbered steps, one to five, so users always know what to do next."
 
 ## 3. Calculate a bill (0:40 – 1:30)
-**Do:** Choose **November**. Type **467** in Units used. Point at the green notice. Drag the rebate slider to **5%**. Tap **Calculate**.
+**Do:** Choose **September**. Type **467** in Units used. Point at the green notice. Drag the rebate slider to **5%**. Tap **Calculate**.
 **Say:** "Step one, I choose the month. Step two, I enter the units used, 467 kilowatt-hours. A notice tells me these units reach the 51.6 sen block. Step three, I set the rebate to 5 percent with the slider. Step four, Calculate."
 **Do:** Point at the green card at the top, then scroll to the breakdown.
 **Say:** "The top card shows both outputs: total charges RM 163.17, and the final cost after the 5 percent rebate, RM 155.01. Step five shows the breakdown by block: 200 units at 21.8 sen, 100 at 33.4 sen and 167 at 51.6 sen, plus an energy-saving tip."
@@ -30,7 +30,7 @@ Read the **Say** lines while doing the **Do** steps. Record the emulator (Androi
 ## 6. Saved bills list (2:20 – 2:40)
 **Do:** Tap **Bills** in the title bar.
 **Say:** "The Saved Bills page is a ListView showing each month and its final cost, sorted by month."
-**Do:** Tap the November row.
+**Do:** Tap the September row.
 
 ## 7. Details, edit and delete (2:40 – 3:30)
 **Say:** "Tapping a bill opens its details: month, units, total charges, rebate and final cost."
